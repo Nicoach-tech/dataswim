@@ -1,20 +1,26 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>DataSwim Nageur</title>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DataSwim Nageur"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#111111">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
-<script>var APP="https://script.google.com/macros/s/AKfycbwrVW9hXni1cg4PwYoyRUYPJULysaQ75_DzCdmr1myxcg6FvVylSTEWWiKcMPA--G0aXg/exec";if(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone){location.replace(APP);}</script>
-<style>body{margin:0;min-height:100vh;background:#111;color:#fff;font:16px/1.45 system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}
-img{width:120px;height:120px;border-radius:26px;box-shadow:0 8px 30px rgba(0,0,0,.6)}h1{font-size:24px;margin:18px 0 6px}
-a.go{display:block;background:#E31E24;color:#fff;text-decoration:none;font-weight:800;font-size:19px;padding:16px 20px;border-radius:16px;margin:22px auto 26px;max-width:320px}
-.box{background:#fff;color:#111;border-radius:16px;padding:14px 16px;max-width:340px;text-align:left;font-size:15px}.box b{color:#E31E24}</style>
-</head><body>
-<img src="icon-192.png" alt="DataSwim Nageur">
-<h1>DataSwim Nageur</h1><div style="color:#aaa">ASPTT Clermont Natation</div>
-<a class="go" href="https://script.google.com/macros/s/AKfycbwrVW9hXni1cg4PwYoyRUYPJULysaQ75_DzCdmr1myxcg6FvVylSTEWWiKcMPA--G0aXg/exec">Ouvrir DataSwim</a>
-<div class="box"><b>Pour avoir l'icône sur ton téléphone :</b><br><span id="how"></span><br><br>Ensuite, ouvre DataSwim directement depuis l'icône.</div>
-<script>document.getElementById("how").innerHTML=/iphone|ipad|ipod/i.test(navigator.userAgent)?"Dans <b>Safari</b> : touche le bouton Partager ⬆︎ puis « Sur l'écran d'accueil ».":"Dans <b>Chrome</b> : touche le menu ⋮ puis « Ajouter à l'écran d'accueil ».";</script>
-</body></html>
+<style>body{margin:0;min-height:100vh;background:#111;color:#fff;font:16px/1.45 system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+img{width:96px;height:96px;border-radius:22px;box-shadow:0 8px 30px rgba(0,0,0,.6)}.b{margin-top:18px;color:#aaa;font-size:15px}.sp{width:28px;height:28px;border:3px solid #333;border-top-color:#E31E24;border-radius:50%;animation:r 1s linear infinite;margin:18px auto 0}@keyframes r{to{transform:rotate(360deg)}}</style>
+<script>
+/* DataSwim – version rapide : l'appli est gardée sur le téléphone / le PC et s'ouvre tout de suite.
+   Les données passent par l'API Google Apps Script (mêmes codes, même fichier Google Sheets). */
+var DS_API="https://script.google.com/macros/s/AKfycbz16FUwX5qAeLPv5Qim9WTqwaKPMrxl7xoeORtCOrkDdD-st3YtOW359YPSjLM59-KYlA/exec",DS_MODE="nageur",DS_OLD="https://script.google.com/macros/s/AKfycbz16FUwX5qAeLPv5Qim9WTqwaKPMrxl7xoeORtCOrkDdD-st3YtOW359YPSjLM59-KYlA/exec";
+(function(){
+  var KH='ds_shell',KV='ds_shell_v',html=null,v='';
+  try{html=localStorage.getItem(KH);v=localStorage.getItem(KV)||'';}catch(e){}
+  function boot(x){var inj='<script>window.DS_API='+JSON.stringify(DS_API)+';window.DS_MODE='+JSON.stringify(DS_MODE)+';<\/script>';
+    document.open();document.write(x.indexOf('<head>')>=0?x.replace('<head>','<head>'+inj):inj+x);document.close();}
+  function shell(){return fetch(DS_API,{method:'POST',body:JSON.stringify({fn:'apiShell',args:[v]})}).then(function(r){return r.json();}).then(function(j){if(!j.ok)throw new Error(j.e);
+    if(j.r.html){try{localStorage.setItem(KH,j.r.html);localStorage.setItem(KV,j.r.v);}catch(e){}}return j.r.html||html;});}
+  function go(){if(html&&!/[?&]maj/.test(location.search)){boot(html);shell().catch(function(){});}
+  else shell().then(boot).catch(function(){location.replace(DS_OLD+(DS_MODE==='coach'?'?coach':''));});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script></head><body><img src="icon-192.png" alt=""><div class="b">Chargement de DataSwim…</div><div class="sp"></div></body></html>
