@@ -19,7 +19,7 @@ var DS_API="https://script.google.com/macros/s/AKfycbz16FUwX5qAeLPv5Qim9WTqwaKPM
     document.open();document.write(x.indexOf('<head>')>=0?x.replace('<head>','<head>'+inj):inj+x);document.close();}
   function shell(){return fetch(DS_API,{method:'POST',body:JSON.stringify({fn:'apiShell',args:[v]})}).then(function(r){return r.json();}).then(function(j){if(!j.ok)throw new Error(j.e);
     if(j.r.html){try{localStorage.setItem(KH,j.r.html);localStorage.setItem(KV,j.r.v);}catch(e){}}return j.r.html||html;});}
-  function go(){if(html&&!/[?&]maj/.test(location.search)){boot(html);shell().catch(function(){});}
+  function go(){if(html&&!/[?&]maj/.test(location.search)){boot(html);shell().then(function(n){if(n&&n!==html)location.reload();}).catch(function(){});}
   else shell().then(boot).catch(function(){location.replace(DS_OLD+(DS_MODE==='coach'?'?coach':''));});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
